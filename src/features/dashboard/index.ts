@@ -1,2 +1,7 @@
-// Фича дашборда (лимиты ФОП, налоги, сводка доходов).
-export {};
+export { DashboardSection } from './components/DashboardSection.js';
+export {
+  dashboardKeys,
+  useDashboardSummary,
+  type DashboardPeriod,
+  type DashboardSummaryDto,
+} from './api/dashboard.api.js';

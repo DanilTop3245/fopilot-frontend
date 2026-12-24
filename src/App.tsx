@@ -3,20 +3,27 @@ import { AppLayout } from './components/layout/AppLayout.js';
 import { AuthCard, UserMenu, authClient } from './features/auth/index.js';
 import { ArchivePage } from './pages/ArchivePage.js';
 import { HomePage } from './pages/HomePage.js';
+import { ProfilePage } from './pages/ProfilePage.js';
 import { ScannerPage } from './pages/ScannerPage.js';
 import { TransactionsPage } from './pages/TransactionsPage.js';
 
-type AppRoute = '/' | '/transactions' | '/scanner' | '/archive';
+type AppRoute = '/' | '/transactions' | '/scanner' | '/archive' | '/profile';
 
 const NAV_ITEMS: { path: AppRoute; label: string }[] = [
   { path: '/', label: 'Дашборд' },
   { path: '/transactions', label: 'Транзакції' },
   { path: '/scanner', label: 'Сканер' },
   { path: '/archive', label: 'Архів' },
+  { path: '/profile', label: 'Профіль' },
 ];
 
 function parseRoute(pathname: string): AppRoute {
-  if (pathname === '/transactions' || pathname === '/scanner' || pathname === '/archive') {
+  if (
+    pathname === '/transactions' ||
+    pathname === '/scanner' ||
+    pathname === '/archive' ||
+    pathname === '/profile'
+  ) {
     return pathname;
   }
   return '/';
@@ -85,6 +92,7 @@ export function App() {
         {route === '/transactions' && <TransactionsPage />}
         {route === '/scanner' && <ScannerPage />}
         {route === '/archive' && <ArchivePage />}
+        {route === '/profile' && <ProfilePage />}
       </div>
     </AppLayout>
   );
